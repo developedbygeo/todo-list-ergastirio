@@ -31,14 +31,14 @@ export function Sidebar({ boards, activeBoardId, onSelect, onCreate, open, onClo
       />
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-[264px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar/95 text-sidebar-foreground backdrop-blur-md transition-transform duration-300 ease-out-expo md:static md:translate-x-0 md:bg-sidebar/70",
+          "fixed inset-y-0 left-0 z-40 flex w-[264px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-transform duration-300 ease-out-expo md:static md:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full"
         )}
       >
         <div className="flex items-start justify-between px-5 pt-6 pb-5">
           <div>
             <span className="font-display block text-[34px] leading-none italic">Folio</span>
-            <p className="mt-1.5 text-[10.5px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
+            <p className="mt-1.5 text-[10.5px] font-medium tracking-[0.2em] text-sidebar-foreground/70 uppercase">
               {boards.length} board{boards.length === 1 ? "" : "s"} · local
             </p>
           </div>
@@ -46,7 +46,7 @@ export function Sidebar({ boards, activeBoardId, onSelect, onCreate, open, onClo
             type="button"
             onClick={onClose}
             aria-label="Close menu"
-            className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-foreground/6 md:hidden"
+            className="grid size-8 place-items-center rounded-lg text-sidebar-foreground/70 hover:bg-sidebar-foreground/10 md:hidden"
           >
             <XIcon className="size-4" />
           </button>
@@ -67,14 +67,14 @@ export function Sidebar({ boards, activeBoardId, onSelect, onCreate, open, onClo
                     }}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "relative flex w-full flex-col gap-1.5 rounded-lg px-3 py-2.5 text-left transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-brass/60",
+                      "relative flex w-full flex-col gap-1.5 rounded-lg px-3 py-2.5 text-left transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring/60",
                       isActive
                         ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-card"
-                        : "text-muted-foreground hover:bg-foreground/[0.04] hover:text-foreground"
+                        : "text-sidebar-foreground/75 hover:bg-sidebar-foreground/8 hover:text-sidebar-foreground"
                     )}
                   >
                     {isActive && (
-                      <span className="absolute top-2.5 bottom-2.5 left-0 w-[2.5px] rounded-full bg-brass" />
+                      <span className="absolute top-2.5 bottom-2.5 left-0 w-[2.5px] rounded-full bg-current" />
                     )}
                     <span className="flex items-center justify-between gap-3">
                       <span className={cn("truncate text-sm", isActive && "font-medium")}>{board.name}</span>
@@ -82,9 +82,9 @@ export function Sidebar({ boards, activeBoardId, onSelect, onCreate, open, onClo
                         {stats.complete}/{stats.total}
                       </span>
                     </span>
-                    <span className="h-[2px] w-full overflow-hidden rounded-full bg-foreground/8">
+                    <span className="h-[2px] w-full overflow-hidden rounded-full bg-current/15">
                       <span
-                        className={cn("block h-full rounded-full transition-[width] duration-500 ease-out-expo", stats.ratio === 1 && stats.total > 0 ? "bg-success" : "bg-brass/80")}
+                        className={cn("block h-full rounded-full transition-[width] duration-500 ease-out-expo", stats.ratio === 1 && stats.total > 0 ? "bg-success" : "bg-current/80")}
                         style={{ width: `${stats.ratio * 100}%` }}
                       />
                     </span>
@@ -103,14 +103,15 @@ export function Sidebar({ boards, activeBoardId, onSelect, onCreate, open, onClo
                 onClose()
               }}
               keepOpen={false}
+              buttonClassName="text-sidebar-foreground/75 hover:bg-sidebar-foreground/8 hover:text-sidebar-foreground"
             />
           </div>
         </nav>
 
         <footer className="flex items-center justify-between border-t border-sidebar-border px-4 py-3">
           <ThemeToggle />
-          <p className="text-[10.5px] text-muted-foreground">
-            Press <kbd className="rounded border border-border px-1 font-mono">D</kbd> for theme
+          <p className="text-[10.5px] text-sidebar-foreground/70">
+            Press <kbd className="rounded border border-sidebar-border px-1 font-mono">D</kbd> for theme
           </p>
         </footer>
       </aside>
@@ -141,7 +142,7 @@ function ThemeToggle() {
       type="button"
       onClick={() => setTheme(next)}
       aria-label={`Switch to ${next} theme`}
-      className="grid size-8 place-items-center rounded-lg text-muted-foreground transition hover:bg-foreground/6 hover:text-brass focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
+      className="grid size-8 place-items-center rounded-lg text-sidebar-foreground/80 transition hover:bg-sidebar-foreground/10 hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring/60 focus-visible:outline-none"
     >
       {resolved === "dark" ? <SunIcon className="size-4" /> : <MoonIcon className="size-4" />}
     </button>
