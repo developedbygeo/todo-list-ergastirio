@@ -55,7 +55,7 @@ export function Composer({
           buttonClassName
         )}
       >
-        <span className="grid size-5 place-items-center rounded-md border border-dashed border-foreground/25 transition-colors group-hover/composer:border-brass group-hover/composer:text-brass">
+        <span className="grid size-5 place-items-center rounded-md border border-dashed border-current/40 transition-colors group-hover/composer:border-current">
           <PlusIcon className="size-3" />
         </span>
         {label}
